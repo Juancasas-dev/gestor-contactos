@@ -5,6 +5,7 @@ sustentar todo el código**, así que la claridad prima sobre la astucia.
 
 ## Stack
 
+- **Node 24** (`engines` y `.nvmrc`).
 - **Monolito**: un solo repositorio y un solo proceso en producción.
   - Backend: Node + Express + TypeScript.
   - Frontend: React + Vite + Tailwind (en producción, Express sirve el build).
@@ -69,6 +70,10 @@ Cada paso termina con la revisión del autor y un commit.
 Debe incluir: instalación (con y sin Docker), reglas de validación y su porqué,
 decisiones técnicas, cómo se usó la IA, qué se corrigió, cómo se verificó y
 mejoras posibles.
+
+Pendiente de incluir:
+
+- Requisito: **Node 24** (declarado en `engines` de `package.json` y en `.nvmrc`).
 
 ## Forma de trabajo
 
