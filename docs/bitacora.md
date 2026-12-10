@@ -30,3 +30,20 @@ Registro de lo que corrijo o descarto de las propuestas de la IA.
 | 12 | No definía si dos contactos podían compartir datos. | El celular y el correo son únicos entre todos los contactos; el fijo sí puede compartirse. |
 | 13 | La unicidad se podía quedar solo en el servidor. | Garantizarla también en la base de datos (índice único parcial para el celular). |
 | 14 | Dejar la instalación sin Docker documentada pero sin probar. | La probaré al final del proyecto en una computadora Windows. |
+
+## 2026-12-10 — Autoría de los contactos (propuesta mía)
+
+No corrige una propuesta de la IA: son ideas que agrego yo.
+
+| # | Decisión | Detalle |
+|---|----------|---------|
+| 15 | Registrar la autoría de cada contacto. | Qué usuario lo creó y quién lo modificó por última vez, con fechas, visible en su detalle. |
+| 16 | El seed crea dos usuarios de prueba. | Para poder comprobar la autoría. |
+| 17 | Dejar como mejoras en el README. | Permisos para eliminar, registro de quién eliminó e importación por bloques desde Excel. |
+
+## 2026-12-10 — Seed (paso 3)
+
+| # | Propuesta de la IA | Mi corrección |
+|---|--------------------|---------------|
+| 18 | El plan no decía de dónde salen las credenciales de prueba. | Salen de `.env`, con ejemplos en `.env.example`. |
+| 19 | No decía qué pasa si el seed se ejecuta más de una vez. | Ejecutarlo dos veces no debe duplicar usuarios ni fallar. |

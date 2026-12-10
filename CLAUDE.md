@@ -25,6 +25,9 @@ sustentar todo el código**, así que la claridad prima sobre la astucia.
 - La **foto es obligatoria al crear** un contacto. Al editar se puede reemplazar,
   pero no quitar (si no se envía una nueva, se conserva la actual).
 - Eliminar borra el contacto **y su foto**, previa confirmación del usuario.
+- Cada contacto guarda **qué usuario lo creó** y **quién lo modificó por última
+  vez**, con sus fechas, y se muestra en su detalle. El servidor toma el usuario
+  de la sesión, nunca de lo que envíe el navegador.
 
 ## Reglas de validación (todas se aplican en el servidor)
 
@@ -47,7 +50,9 @@ El frontend puede validar para dar una mejor experiencia, pero el servidor es la
 
 ## Autenticación y seguridad
 
-- Login **sin registro público**; el usuario de prueba se crea con el seed.
+- Login **sin registro público**; **dos usuarios de prueba** se crean con el seed.
+  Sus credenciales salen de `.env` (con ejemplos en `.env.example`). Ejecutar el
+  seed dos veces no duplica usuarios ni falla.
 - Contraseñas guardadas con hash **argon2id** (nunca en texto plano).
 - El login tiene **límite de intentos**.
 - Sesión almacenada en la base de datos; el navegador solo guarda un identificador
@@ -63,7 +68,8 @@ Cada paso termina con la revisión del autor y un commit.
 0. Repositorio: `git init`, `.gitignore`, remoto, CLAUDE.md y bitácora.
 1. Esqueleto del monolito: `server/` y `client/`, TypeScript, scripts, `.env.example`.
 2. Base de datos: esquema de Prisma, migraciones y `docker-compose.yml` opcional.
-3. Seed del usuario de prueba, con la contraseña en argon2id.
+3. Autoría en el esquema (nueva migración) y seed de dos usuarios de prueba, con
+   las contraseñas en argon2id.
 4. Autenticación: login con límite de intentos, logout, sesión en base de datos,
    cookie `httpOnly` y middleware `requireAuth`.
 5. Validación con Zod (DNI, celular, fijo, correos) y pruebas unitarias.
@@ -71,8 +77,10 @@ Cada paso termina con la revisión del autor y un commit.
    guardado y borrado en carpeta privada, y ruta protegida para verlas.
 7. API de contactos: listar y buscar, obtener, crear (con foto obligatoria, usando
    el módulo del paso 6), editar (foto opcional) y eliminar (borra la foto).
+   Al crear y editar registra el usuario de la sesión.
 8. Frontend: base, login y rutas protegidas.
-9. Frontend: lista, búsqueda, formulario y confirmación al eliminar.
+9. Frontend: lista, búsqueda, detalle (con autoría y fechas), formulario y
+   confirmación al eliminar.
 10. Verificación: pruebas de integración y prueba manual guiada.
 11. README final.
 
@@ -86,6 +94,10 @@ Pendiente de incluir:
 
 - Requisito: **Node 24** (declarado en `engines` de `package.json` y en `.nvmrc`).
 - Resultado de la prueba sin Docker en Windows.
+- En mejoras (no se implementan ahora):
+  - Permisos para eliminar.
+  - Registro de quién eliminó.
+  - Importación por bloques desde Excel.
 
 ## Forma de trabajo
 

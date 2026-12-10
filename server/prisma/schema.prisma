@@ -29,6 +29,9 @@ model User {
   passwordHash String
   createdAt    DateTime  @default(now())
   sessions     Session[]
+
+  createdContacts Contact[] @relation("ContactosCreados")
+  updatedContacts Contact[] @relation("ContactosModificados")
 }
 
 // Una sesión abierta. Se guarda el hash del token, nunca el token.
@@ -53,6 +56,13 @@ model Contact {
   updatedAt DateTime    @updatedAt
   phones    Phone[]
   emails    Email[]
+
+  // Autoría: quién lo creó y quién lo modificó por última vez.
+  // Restrict: no se puede borrar un usuario que figure aquí.
+  createdById Int
+  updatedById Int
+  createdBy   User @relation("ContactosCreados", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy   User @relation("ContactosModificados", fields: [updatedById], references: [id], onDelete: Restrict)
 }
 
 model Phone {
