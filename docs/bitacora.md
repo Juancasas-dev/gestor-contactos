@@ -47,3 +47,12 @@ No corrige una propuesta de la IA: son ideas que agrego yo.
 |---|--------------------|---------------|
 | 18 | El plan no decía de dónde salen las credenciales de prueba. | Salen de `.env`, con ejemplos en `.env.example`. |
 | 19 | No decía qué pasa si el seed se ejecuta más de una vez. | Ejecutarlo dos veces no debe duplicar usuarios ni fallar. |
+
+## 2026-12-10 — Autenticación (paso 4)
+
+| # | Propuesta de la IA | Mi decisión |
+|---|--------------------|-------------|
+| 20 | Límite de 5 intentos fallidos cada 15 minutos. | Aceptado. |
+| 21 | No pedía documentar el vencimiento de la sesión. | Explicar en el README que vence tras 30 días sin uso, y por qué. |
+| 22 | No explicaba las limitaciones del contador ni la duración del bloqueo. | Documentar las limitaciones y por qué 15 minutos: es por IP y una oficina la comparte. |
+| 23 | No incluía estas mejoras. | Agregar como mejoras futuras el bloqueo progresivo y la recuperación de contraseña. |

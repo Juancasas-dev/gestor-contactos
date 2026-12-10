@@ -11,4 +11,5 @@ export function required(name: string): string {
 export const config = {
   port: Number(process.env.PORT ?? 3000),
   databaseUrl: required("DATABASE_URL"),
+  cookieSecure: process.env.COOKIE_SECURE === "true",
 };
