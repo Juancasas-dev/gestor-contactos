@@ -1,0 +1,17 @@
+# Dependencias y compilados
+node_modules/
+dist/
+coverage/
+
+# Secretos: nunca en git (.env.example sí se versiona)
+.env
+.env.*
+!.env.example
+
+# Fotos subidas por los usuarios
+uploads/
+
+# Archivos locales
+*.log
+.DS_Store
+.claude/settings.local.json

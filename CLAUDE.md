@@ -1,0 +1,82 @@
+# CLAUDE.md — Gestor de contactos (evaluación técnica, 72 h)
+
+Este archivo define cómo trabajar en este repositorio. El autor debe **entender y
+sustentar todo el código**, así que la claridad prima sobre la astucia.
+
+## Stack
+
+- **Monolito**: un solo repositorio y un solo proceso en producción.
+  - Backend: Node + Express + TypeScript.
+  - Frontend: React + Vite + Tailwind (en producción, Express sirve el build).
+- **Base de datos**: PostgreSQL con Prisma.
+- **Docker es opcional**: el proyecto debe instalarse y funcionar también con un
+  PostgreSQL local, sin Docker.
+
+## Requisitos funcionales
+
+- CRUD y búsqueda de contactos, de tipo **cliente** o **proveedor**.
+- Campos: nombres, apellidos, DNI, uno o más teléfonos, uno o más correos y foto.
+- La **foto es obligatoria al crear** un contacto. Al editar se puede reemplazar,
+  pero no quitar (si no se envía una nueva, se conserva la actual).
+- Eliminar borra el contacto **y su foto**, previa confirmación del usuario.
+
+## Reglas de validación (todas se aplican en el servidor)
+
+| Campo     | Regla |
+|-----------|-------|
+| DNI       | Exactamente 8 dígitos, único en la base de datos. |
+| Teléfonos | Al menos un celular: 9 dígitos y empieza en 9. |
+| Fijo      | Opcional. Si se envía: 9 dígitos con código de ciudad, empieza en 0 (ej. `014567890`). |
+| Correos   | Al menos uno, con formato válido. Se guardan en minúsculas y sin espacios. |
+| Foto      | Obligatoria al crear. JPG, PNG o WEBP, máximo 2 MB, validando el **contenido real** (firma del archivo), no solo la extensión o el MIME declarado. |
+
+El frontend puede validar para dar una mejor experiencia, pero el servidor es la
+única fuente de verdad.
+
+## Autenticación y seguridad
+
+- Login **sin registro público**; el usuario de prueba se crea con el seed.
+- Contraseñas guardadas con hash **argon2id** (nunca en texto plano).
+- El login tiene **límite de intentos**.
+- Sesión almacenada en la base de datos; el navegador solo guarda un identificador
+  en una cookie `httpOnly`.
+- La sesión dura hasta cerrar sesión, con vencimiento de **30 días renovable** con el uso.
+- Todas las rutas de la API de contactos y las fotos están protegidas (requieren sesión).
+- Secretos y configuración en `.env` (nunca en git); se mantiene un `.env.example`.
+
+## Plan de pasos
+
+Cada paso termina con la revisión del autor y un commit.
+
+0. Repositorio: `git init`, `.gitignore`, remoto, CLAUDE.md y bitácora.
+1. Esqueleto del monolito: `server/` y `client/`, TypeScript, scripts, `.env.example`.
+2. Base de datos: esquema de Prisma, migraciones y `docker-compose.yml` opcional.
+3. Seed del usuario de prueba, con la contraseña en argon2id.
+4. Autenticación: login con límite de intentos, logout, sesión en base de datos,
+   cookie `httpOnly` y middleware `requireAuth`.
+5. Validación con Zod (DNI, celular, fijo, correos) y pruebas unitarias.
+6. Módulo de fotos: recepción en memoria (máx. 2 MB), validación del contenido real,
+   guardado y borrado en carpeta privada, y ruta protegida para verlas.
+7. API de contactos: listar y buscar, obtener, crear (con foto obligatoria, usando
+   el módulo del paso 6), editar (foto opcional) y eliminar (borra la foto).
+8. Frontend: base, login y rutas protegidas.
+9. Frontend: lista, búsqueda, formulario y confirmación al eliminar.
+10. Verificación: pruebas de integración y prueba manual guiada.
+11. README final.
+
+## README (entregable)
+
+Debe incluir: instalación (con y sin Docker), reglas de validación y su porqué,
+decisiones técnicas, cómo se usó la IA, qué se corrigió, cómo se verificó y
+mejoras posibles.
+
+## Forma de trabajo
+
+- Avanzar por **pasos pequeños** y explicar cada bloque de código.
+- **No hacer commit sin la revisión del autor.** Proponer el mensaje y esperar.
+- Mensajes de commit **en español**.
+- **No reescribir el historial** (nada de `rebase`, `commit --amend`, `push --force`).
+- Registrar en `docs/bitacora.md` todo lo que el autor corrija o descarte de las
+  propuestas de la IA, con fecha y motivo.
+- Repositorio remoto: https://github.com/Juancasas-dev/gestor-contactos.git
+- Preferir soluciones simples y explicables; añadir dependencias solo con motivo.
