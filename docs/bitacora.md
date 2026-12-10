@@ -17,3 +17,16 @@ Registro de lo que corrijo o descarto de las propuestas de la IA.
 | # | Propuesta de la IA | Mi corrección |
 |---|--------------------|---------------|
 | 6 | El plan del paso 1 no fijaba la versión de Node. | Declarar Node 24 como versión requerida (`engines` y `.nvmrc`) y mencionarlo en el README. |
+
+## 2026-12-10 — Base de datos (paso 2)
+
+| # | Propuesta de la IA | Mi corrección |
+|---|--------------------|---------------|
+| 7 | El plan no fijaba la imagen de PostgreSQL para Docker. | Usar `postgres:18.1`, que ya tengo descargada. |
+| 8 | No consideraba que el puerto 5432 estuviera ocupado. | El 5432 lo usa otro contenedor mío, que no se toca: publicar la base en el 5433 y reflejarlo en `.env.example`. |
+| 9 | No indicaba dónde montar el volumen. | Desde PostgreSQL 18 se monta en `/var/lib/postgresql`. |
+| 10 | Instalar PostgreSQL local para verificar la instalación sin Docker. | Descartado: no instalar PostgreSQL local. |
+| 11 | Las tablas no impedían teléfonos ni correos repetidos. | Un contacto puede tener varios, sin repetirlos. |
+| 12 | No definía si dos contactos podían compartir datos. | El celular y el correo son únicos entre todos los contactos; el fijo sí puede compartirse. |
+| 13 | La unicidad se podía quedar solo en el servidor. | Garantizarla también en la base de datos (índice único parcial para el celular). |
+| 14 | Dejar la instalación sin Docker documentada pero sin probar. | La probaré al final del proyecto en una computadora Windows. |

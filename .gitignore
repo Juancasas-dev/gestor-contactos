@@ -1,6 +1,8 @@
 # Dependencias y compilados
 node_modules/
 dist/
+# Cliente de Prisma: se regenera con `prisma generate`
+server/src/generated/
 coverage/
 
 # Secretos: nunca en git (.env.example sí se versiona)

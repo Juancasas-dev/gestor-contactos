@@ -1,0 +1,25 @@
+# Base de datos para desarrollo. Docker es opcional: sin él, basta con apuntar
+# DATABASE_URL (en .env) a cualquier PostgreSQL.
+services:
+  db:
+    image: postgres:18.1
+    environment:
+      POSTGRES_USER: gestor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en el archivo .env}
+      POSTGRES_DB: gestor_contactos
+    ports:
+      # 5433 en tu computadora -> 5432 dentro del contenedor.
+      # Con 127.0.0.1 la base no es accesible desde la red.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # Desde PostgreSQL 18 el volumen se monta aquí (antes era .../data).
+      - db_data:/var/lib/postgresql
+    healthcheck:
+      # Permite que `docker compose up --wait` espere a que la base esté lista.
+      test: ["CMD-SHELL", "pg_isready -U gestor -d gestor_contactos"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  db_data:

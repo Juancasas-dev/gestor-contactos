@@ -1,0 +1,79 @@
+// Descripción de las tablas. Después de cambiarlo hay que crear una migración:
+//   npm run db:migrate:dev -w server
+
+// Genera el cliente de TypeScript (no se sube a git; se regenera al compilar).
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// La dirección de la base se configura en prisma.config.ts.
+datasource db {
+  provider = "postgresql"
+}
+
+enum ContactType {
+  CLIENTE
+  PROVEEDOR
+}
+
+enum PhoneType {
+  CELULAR
+  FIJO
+}
+
+// Quien puede iniciar sesión.
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+}
+
+// Una sesión abierta. Se guarda el hash del token, nunca el token.
+model Session {
+  tokenHash String   @id
+  userId    Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Contact {
+  id        Int         @id @default(autoincrement())
+  type      ContactType
+  firstName String
+  lastName  String
+  dni       String      @unique @db.VarChar(8) // texto: puede empezar en 0
+  photoFile String // nombre del archivo; la imagen se guarda en disco
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  phones    Phone[]
+  emails    Email[]
+}
+
+model Phone {
+  id        Int       @id @default(autoincrement())
+  number    String    @db.VarChar(9)
+  type      PhoneType
+  contactId Int
+  contact   Contact   @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  // Un contacto no puede repetir un número.
+  @@unique([contactId, number])
+  // Además, un CELULAR no puede repetirse entre contactos (el FIJO sí).
+  // Prisma no permite declarar aquí ese índice parcial de forma estable,
+  // así que está escrito en SQL en la migración (Phone_celular_unico).
+}
+
+model Email {
+  id        Int     @id @default(autoincrement())
+  address   String  @unique // único entre todos los contactos
+  contactId Int
+  contact   Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@index([contactId])
+}

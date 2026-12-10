@@ -12,6 +12,11 @@ sustentar todo el código**, así que la claridad prima sobre la astucia.
 - **Base de datos**: PostgreSQL con Prisma.
 - **Docker es opcional**: el proyecto debe instalarse y funcionar también con un
   PostgreSQL local, sin Docker.
+- Con Docker: imagen `postgres:18.1`, publicada en el puerto **5433** (el 5432 lo
+  usa otro contenedor del autor, que no se toca). Volumen en `/var/lib/postgresql`.
+- No instalar PostgreSQL local en la Mac. El autor probará la instalación sin
+  Docker al final, en una computadora **Windows**: comandos y scripts deben
+  funcionar también ahí.
 
 ## Requisitos funcionales
 
@@ -30,6 +35,12 @@ sustentar todo el código**, así que la claridad prima sobre la astucia.
 | Fijo      | Opcional. Si se envía: 9 dígitos con código de ciudad, empieza en 0 (ej. `014567890`). |
 | Correos   | Al menos uno, con formato válido. Se guardan en minúsculas y sin espacios. |
 | Foto      | Obligatoria al crear. JPG, PNG o WEBP, máximo 2 MB, validando el **contenido real** (firma del archivo), no solo la extensión o el MIME declarado. |
+
+Unicidad (garantizada también en la base de datos):
+
+- Un contacto puede tener varios teléfonos y correos, sin repetirlos.
+- El **celular** y el **correo** son únicos entre todos los contactos.
+- El **fijo** puede compartirse entre contactos.
 
 El frontend puede validar para dar una mejor experiencia, pero el servidor es la
 única fuente de verdad.
@@ -74,6 +85,7 @@ mejoras posibles.
 Pendiente de incluir:
 
 - Requisito: **Node 24** (declarado en `engines` de `package.json` y en `.nvmrc`).
+- Resultado de la prueba sin Docker en Windows.
 
 ## Forma de trabajo
 
