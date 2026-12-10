@@ -33,11 +33,15 @@ sustentar todo el código**, así que la claridad prima sobre la astucia.
 
 | Campo     | Regla |
 |-----------|-------|
+| Nombres y apellidos | Obligatorios, máx. 100 caracteres. Solo letras (incluidas tildes, ü y ñ), espacios y apóstrofo. El apóstrofo solo entre letras (`D'Angelo`), nunca al inicio, al final ni repetido. Sin guion. Varios espacios se reducen a uno. El apóstrofo tipográfico (`’`) se acepta y se guarda como `'`. |
 | DNI       | Exactamente 8 dígitos, único en la base de datos. |
 | Teléfonos | Al menos un celular: 9 dígitos y empieza en 9. |
 | Fijo      | Opcional. Si se envía: 9 dígitos con código de ciudad, empieza en 0 (ej. `014567890`). |
 | Correos   | Al menos uno, con formato válido. Se guardan en minúsculas y sin espacios. |
 | Foto      | Obligatoria al crear. JPG, PNG o WEBP, máximo 2 MB, validando el **contenido real** (firma del archivo), no solo la extensión o el MIME declarado. |
+
+En teléfonos se quitan espacios y guiones antes de validar. Máximo 5 teléfonos y
+5 correos por contacto.
 
 Unicidad (garantizada también en la base de datos):
 

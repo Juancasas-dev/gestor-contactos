@@ -56,3 +56,12 @@ No corrige una propuesta de la IA: son ideas que agrego yo.
 | 21 | No pedía documentar el vencimiento de la sesión. | Explicar en el README que vence tras 30 días sin uso, y por qué. |
 | 22 | No explicaba las limitaciones del contador ni la duración del bloqueo. | Documentar las limitaciones y por qué 15 minutos: es por IP y una oficina la comparte. |
 | 23 | No incluía estas mejoras. | Agregar como mejoras futuras el bloqueo progresivo y la recuperación de contraseña. |
+
+## 2026-12-10 — Validación (paso 5)
+
+| # | Propuesta de la IA | Mi corrección |
+|---|--------------------|---------------|
+| 24 | Nombres y apellidos solo obligatorios y con máximo 100 caracteres, sin limitar los caracteres. | Solo letras (incluidas tildes, ü y ñ), espacios y apóstrofo. Sin guion. |
+| 25 | No tenía reglas para el apóstrofo. | Solo entre letras (`D'Angelo`), nunca al inicio, al final ni repetido. El tipográfico (`’`) se acepta y se guarda como `'`. |
+| 26 | Solo quitaba los espacios al inicio y al final. | Además, varios espacios seguidos se reducen a uno. |
+| 27 | No había pruebas para estos casos. | Agregar pruebas para cada uno. |
