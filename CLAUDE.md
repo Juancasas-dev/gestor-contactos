@@ -11,12 +11,12 @@ sustentar todo el código**, así que la claridad prima sobre la astucia.
   - Frontend: React + Vite + Tailwind (en producción, Express sirve el build).
 - **Base de datos**: PostgreSQL con Prisma.
 - **Docker es opcional**: el proyecto debe instalarse y funcionar también con un
-  PostgreSQL local, sin Docker.
+  PostgreSQL local, sin Docker, o con una base en la nube (Neon).
 - Con Docker: imagen `postgres:18.1`, publicada en el puerto **5433** (el 5432 lo
   usa otro contenedor del autor, que no se toca). Volumen en `/var/lib/postgresql`.
-- No instalar PostgreSQL local en la Mac. El autor probará la instalación sin
-  Docker al final, en una computadora **Windows**: comandos y scripts deben
-  funcionar también ahí.
+- No instalar PostgreSQL local en la Mac. Comandos y scripts deben funcionar
+  también en **Windows**. Ya se probó allí con Neon; PostgreSQL local en Windows
+  está documentado, pero no probado.
 
 ## Requisitos funcionales
 
@@ -115,10 +115,10 @@ Debe incluir: instalación (con y sin Docker), reglas de validación y su porqu�
 decisiones técnicas, cómo se usó la IA, qué se corrigió, cómo se verificó y
 mejoras posibles.
 
-Ya está escrito en `README.md`. Falta:
+Ya está escrito en `README.md`. La prueba manual del autor está hecha (macOS y
+Windows). Falta:
 
-- La prueba manual del autor (pasos en `docs/verificacion.md`).
-- La prueba de instalación sin Docker en una computadora Windows.
+- PostgreSQL instalado localmente en Windows: documentado, no probado.
 
 ## Forma de trabajo
 

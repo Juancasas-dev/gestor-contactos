@@ -147,3 +147,10 @@ Se anotan para el README; no se implementan.
 | 50 | Una sección "Diferencias con el enunciado" sobre el tamaño de la foto y el borrado. | Eliminarla porque era incorrecta: ambos límites iniciales eran propuestas, no exigencias. El motivo de los 5 MB va en las reglas y el borrado lógico en las decisiones técnicas. |
 | 51 | "El contacto es una persona con DNI", presentado como suposición. | Explicarlo así: un proveedor se registra por su persona de contacto, identificada con DNI; por eso no se pide RUC. |
 | 52 | La columna de la tabla de correcciones decía "Propuesta de Claude Code". | Llamarla "Antes". |
+
+## 2026-12-11 — Base en la nube (idea mía)
+
+| # | Decisión | Detalle |
+|---|----------|---------|
+| 53 | Agregar la Opción C al README: base en la nube con Neon. | Se probó en Windows (clon, instalación, migraciones, seed, compilación, arranque e inicio de sesión). Otros PostgreSQL en la nube (Supabase) deberían funcionar, pero solo se probó Neon. |
+| 54 | Cambiar el pendiente "instalación sin Docker en Windows". | Ahora: "PostgreSQL instalado localmente en Windows: documentado, no probado". Reemplaza lo anotado en la fila 14. |

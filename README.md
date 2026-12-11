@@ -17,7 +17,8 @@ Hecho con Node, Express y TypeScript; React, Vite y Tailwind; PostgreSQL y Prism
 
 - **Node 24** (está declarado en `package.json` y `.nvmrc`).
 - Git.
-- Una base de datos PostgreSQL: con **Docker** o instalada en tu computadora.
+- Una base de datos PostgreSQL: con **Docker**, instalada en tu computadora o en
+  la nube (**Neon**).
 
 ### 1. Descargar e instalar
 
@@ -37,7 +38,7 @@ En el símbolo del sistema de Windows (`cmd`) es `copy .env.example .env`.
 
 ### 3. Preparar la base de datos
 
-Elige **una** de las dos opciones.
+Elige **una** de las tres opciones.
 
 #### Opción A: con Docker
 
@@ -64,6 +65,33 @@ Luego, en `.env`, cambia el puerto de `DATABASE_URL` al de tu PostgreSQL
 ```
 DATABASE_URL=postgresql://gestor:cambia_esta_clave@localhost:5432/gestor_contactos
 ```
+
+#### Opción C: base en la nube (Neon)
+
+No necesita Docker ni instalar PostgreSQL.
+
+1. Crea un proyecto gratuito en [neon.tech](https://neon.tech).
+2. Copia la cadena de conexión **sin pooler**: el host no lleva `-pooler`.
+3. Pégala en el archivo `.env`, en la línea `DATABASE_URL`. El `.env` está en la
+   raíz del proyecto, junto a `package.json`. La cadena debe terminar en
+   `?sslmode=require`:
+
+   ```
+   DATABASE_URL=postgresql://usuario:clave@ep-nombre.region.aws.neon.tech/neondb?sslmode=require
+   ```
+
+4. Continúa con el paso 4: `npm run db:migrate`, `npm run db:seed`,
+   `npm run build` y `npm start`.
+
+Avisos:
+
+- **La cadena de conexión es una clave.** No la compartas ni la subas a git. El
+  `.env` ya está excluido del repositorio.
+- **No ejecutes `npm test` contra una base con datos reales.** Las pruebas crean y
+  borran datos directamente en la base que indique `DATABASE_URL`.
+- Cualquier PostgreSQL en la nube (por ejemplo Supabase) debería funcionar, pero
+  **solo se probó Neon**. Con Supabase hay que usar la conexión directa o el
+  session pooler.
 
 ### 4. Crear las tablas y los usuarios
 
@@ -229,16 +257,34 @@ npm test
 
 ### Instalación desde cero
 
-Clonando el repositorio en una carpeta nueva, con una base vacía (macOS y Docker):
-instalación, migraciones, usuarios, pruebas y arranque funcionaron. También se
-comprobó que las rutas privadas rechazan las peticiones sin sesión.
+Se probó en dos entornos:
+
+| Entorno | Base de datos | Qué se hizo |
+|---|---|---|
+| macOS | Docker | Clon en una carpeta nueva, instalación, migraciones, seed, pruebas automáticas, compilación, arranque y la prueba manual. También se comprobó que las rutas privadas rechazan las peticiones sin sesión |
+| Windows (Node 24) | Neon | Clon, instalación, migraciones, seed, compilación, arranque, inicio de sesión y la prueba manual |
 
 El detalle, requisito por requisito, está en [verificacion.md](docs/verificacion.md).
 
-### Pendiente
+### Prueba manual
 
-- Prueba manual del autor ([lista de pasos](docs/verificacion.md#5-prueba-manual)).
-- Instalación **sin Docker en Windows**.
+Hecha a mano por el autor, en macOS y en Windows ([lista de pasos](docs/verificacion.md#5-prueba-manual)).
+Todos los pasos salieron bien:
+
+- Entrar con una contraseña incorrecta y luego con la correcta.
+- Crear un cliente y un proveedor, cada uno con su foto.
+- Intentar repetir el DNI.
+- Buscar por nombre, DNI, teléfono y correo, con y sin tildes, y buscar `%` sin
+  que devuelva todos los contactos.
+- Entrar con el segundo usuario, editar un contacto y revisar "Modificado por".
+- Eliminar un contacto, buscarlo en "Eliminados" y restaurarlo.
+- Cerrar sesión e intentar entrar a `/contactos`.
+- Enviar el formulario con campos vacíos.
+- Subir un archivo que no es imagen.
+
+### Pendiente de probar
+
+- PostgreSQL instalado localmente en Windows: documentado, no probado.
 
 ### Avisos conocidos
 

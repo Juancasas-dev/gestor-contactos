@@ -22,7 +22,16 @@ vacía y aislada (macOS, Node 24, Docker):
 | Desarrollo | `npm run dev` | Correcto |
 
 En la verificación se usaron otros puertos para no chocar con la instalación
-existente. La instalación **sin Docker en Windows** está pendiente.
+existente.
+
+### Dónde se probó
+
+| Entorno | Base de datos | Qué se hizo |
+|---|---|---|
+| macOS | Docker | Todo lo de la tabla anterior y la prueba manual (sección 5) |
+| Windows (Node 24) | Neon (nube) | Clon, instalación, migraciones, seed, compilación, arranque, inicio de sesión y la prueba manual (sección 5) |
+
+PostgreSQL instalado localmente en Windows: documentado, no probado.
 
 ## 2. Requisitos
 
@@ -49,7 +58,7 @@ existente. La instalación **sin Docker en Windows** está pendiente.
 | Contraseñas con hash | Cumple | argon2id |
 | Rutas y fotos protegidas | Cumple | 9 rutas probadas sin sesión: todas 401 |
 | Claves en `.env` y un `.env.example` | Cumple | `.env` nunca estuvo en git |
-| Funciona con y sin Docker | Con Docker: cumple. Sin Docker: pendiente | Falta la prueba en Windows |
+| Funciona con y sin Docker | Con Docker (macOS) y con Neon (Windows): cumple. PostgreSQL local en Windows: documentado, no probado | Ver "Dónde se probó" |
 
 ## 3. Seguridad
 
@@ -70,10 +79,17 @@ existente. La instalación **sin Docker en Windows** está pendiente.
 
 ## 5. Prueba manual
 
-1. Entra con una contraseña incorrecta y luego con la correcta.
-2. Crea un cliente y un proveedor, cada uno con su foto.
-3. Intenta repetir el DNI.
-4. Busca por nombre sin tildes, por DNI y por teléfono.
-5. Entra con el segundo usuario, edita un contacto y revisa "Modificado por".
-6. Elimina un contacto, búscalo en "Eliminados" y restáuralo.
-7. Cierra sesión e intenta entrar a `/contactos`.
+Hecha a mano por el autor, **en macOS y en Windows**. Todos los pasos salieron
+bien.
+
+| # | Paso | Estado |
+|---|---|---|
+| 1 | Entrar con una contraseña incorrecta y luego con la correcta | Hecho |
+| 2 | Crear un cliente y un proveedor, cada uno con su foto | Hecho |
+| 3 | Intentar repetir el DNI | Hecho |
+| 4 | Buscar por nombre, DNI, teléfono y correo, con y sin tildes, y buscar `%` sin que devuelva todos los contactos | Hecho |
+| 5 | Entrar con el segundo usuario, editar un contacto y revisar "Modificado por" | Hecho |
+| 6 | Eliminar un contacto, buscarlo en "Eliminados" y restaurarlo | Hecho |
+| 7 | Cerrar sesión e intentar entrar a `/contactos` | Hecho |
+| 8 | Enviar el formulario con campos vacíos | Hecho |
+| 9 | Subir un archivo que no es imagen | Hecho |
