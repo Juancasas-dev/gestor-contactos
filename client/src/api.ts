@@ -3,10 +3,13 @@
 
 export class ApiError extends Error {
   status: number;
+  // Errores por campo, p. ej. { dni: "El DNI debe tener 8 dígitos" }
+  fieldErrors: Record<string, string>;
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, fieldErrors: Record<string, string> = {}) {
     super(message);
     this.status = status;
+    this.fieldErrors = fieldErrors;
   }
 }
 
@@ -23,9 +26,12 @@ export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   if (response.status === 204) return undefined as T;
 
   const body = await response.json().catch(() => null);
-  // El servidor manda sus mensajes de error en el campo "error".
   if (!response.ok) {
-    throw new ApiError(response.status, body?.error ?? "Ocurrió un error. Inténtalo de nuevo");
+    // El servidor manda "error" (un mensaje) o "errors" (uno por campo).
+    const fallback = body?.errors
+      ? "Revisa los datos marcados"
+      : "Ocurrió un error. Inténtalo de nuevo";
+    throw new ApiError(response.status, body?.error ?? fallback, body?.errors);
   }
   return body as T;
 }

@@ -96,3 +96,15 @@ La IA propuso tres paletas (azul, verde y terracota) y recomendó la azul.
 | 37 | El ejemplo del login era `ana@example.com`. | Usar `tu@correo.com`. |
 | 38 | Diseñar para computadora y celular por igual. | Prioridad escritorio, con responsive básico. |
 | 39 | Sin modo oscuro. | Anotarlo como mejora en el README. |
+
+## 2026-12-10 — Pantallas de contactos (paso 9, parte A)
+
+| # | Propuesta de la IA | Mi corrección |
+|---|--------------------|---------------|
+| 40 | El plan del formulario no decía qué pasa mientras se envía. | Deshabilitar "Guardar" durante el envío, para evitar registros dobles. |
+| 41 | No decía qué pasa con lo escrito si el guardado falla. | No borrar nada del formulario si falla. |
+
+**Encontrado al verificar:** deshabilitar el botón no bastaba. Con tres clics
+instantáneos salían tres envíos (uno creaba el contacto y dos recibían 409), porque
+el botón tarda un instante en deshabilitarse. Se agregó un candado con `useRef`, que
+cambia en el acto; después, tres clics generan un solo envío.
