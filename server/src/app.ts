@@ -3,6 +3,7 @@ import path from "node:path";
 import cookieParser from "cookie-parser";
 import express, { type ErrorRequestHandler } from "express";
 import { authRouter } from "./auth.js";
+import { contactRouter } from "./contactRoutes.js";
 import { photoRouter } from "./photoRoutes.js";
 
 // Carpeta donde Vite deja el frontend compilado.
@@ -22,6 +23,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api/contacts", contactRouter);
 app.use("/api/photos", photoRouter);
 
 // Una ruta /api que no existe responde 404 en JSON, nunca el HTML del frontend.

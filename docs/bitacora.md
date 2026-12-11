@@ -72,3 +72,14 @@ No corrige una propuesta de la IA: son ideas que agrego yo.
 |---|--------------------|---------------|
 | 28 | Fotos de hasta 2 MB, como decía el enunciado. | Subir el límite a 5 MB, porque las fotos de celular suelen pasar de 2 MB. |
 | 29 | Guardar la foto tal como llega. | Anotar como mejora comprimirla y redimensionarla en el servidor. |
+
+## 2026-12-10 — API de contactos (paso 7)
+
+Motivo del cambio: con un borrado real **la empresa pierde datos**.
+
+| # | Propuesta de la IA | Mi corrección |
+|---|--------------------|---------------|
+| 30 | Eliminar borra el contacto y su foto (como decía el enunciado). | Borrado lógico: guardar `deletedAt` y `deletedById` y conservar la foto. |
+| 31 | Un contacto eliminado desaparece. | No sale en la lista, la búsqueda ni el detalle, y no se puede editar; pero hay una lista de eliminados y se puede restaurar. |
+| 32 | No había contactos eliminados que ocuparan datos. | Su DNI, celular y correo siguen reservados, y el error 409 debe decir que se puede restaurar. |
+| 33 | Mejoras anotadas: "permisos para eliminar" y "registro de quién eliminó". | El registro de quién eliminó ya se implementa. Quedan como mejoras: roles para que solo un administrador elimine definitivamente, y el borrado definitivo de datos personales. |

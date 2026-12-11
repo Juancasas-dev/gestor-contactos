@@ -32,6 +32,7 @@ model User {
 
   createdContacts Contact[] @relation("ContactosCreados")
   updatedContacts Contact[] @relation("ContactosModificados")
+  deletedContacts Contact[] @relation("ContactosEliminados")
 }
 
 // Una sesión abierta. Se guarda el hash del token, nunca el token.
@@ -46,16 +47,18 @@ model Session {
 }
 
 model Contact {
-  id        Int         @id @default(autoincrement())
-  type      ContactType
-  firstName String
-  lastName  String
-  dni       String      @unique @db.VarChar(8) // texto: puede empezar en 0
-  photoFile String // nombre del archivo; la imagen se guarda en disco
-  createdAt DateTime    @default(now())
-  updatedAt DateTime    @updatedAt
-  phones    Phone[]
-  emails    Email[]
+  id         Int         @id @default(autoincrement())
+  type       ContactType
+  firstName  String
+  lastName   String
+  // Nombre completo en minúsculas y sin tildes, solo para buscar.
+  searchName String
+  dni        String      @unique @db.VarChar(8) // texto: puede empezar en 0
+  photoFile  String // nombre del archivo; la imagen se guarda en disco
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  phones     Phone[]
+  emails     Email[]
 
   // Autoría: quién lo creó y quién lo modificó por última vez.
   // Restrict: no se puede borrar un usuario que figure aquí.
@@ -63,6 +66,12 @@ model Contact {
   updatedById Int
   createdBy   User @relation("ContactosCreados", fields: [createdById], references: [id], onDelete: Restrict)
   updatedBy   User @relation("ContactosModificados", fields: [updatedById], references: [id], onDelete: Restrict)
+
+  // Borrado lógico: si deletedAt tiene fecha, el contacto está eliminado.
+  // La fila sigue existiendo, así que su DNI, celular y correo siguen reservados.
+  deletedAt   DateTime?
+  deletedById Int?
+  deletedBy   User?     @relation("ContactosEliminados", fields: [deletedById], references: [id], onDelete: Restrict)
 }
 
 model Phone {

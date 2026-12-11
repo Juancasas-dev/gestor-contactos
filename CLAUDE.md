@@ -24,7 +24,14 @@ sustentar todo el código**, así que la claridad prima sobre la astucia.
 - Campos: nombres, apellidos, DNI, uno o más teléfonos, uno o más correos y foto.
 - La **foto es obligatoria al crear** un contacto. Al editar se puede reemplazar,
   pero no quitar (si no se envía una nueva, se conserva la actual).
-- Eliminar borra el contacto **y su foto**, previa confirmación del usuario.
+- Eliminar es un **borrado lógico**, previa confirmación del usuario (motivo: con
+  un borrado real la empresa pierde datos):
+  - Se guardan `deletedAt` y `deletedById`; la foto se conserva.
+  - Los eliminados no salen en la lista, la búsqueda ni el detalle normal, y no se
+    pueden editar.
+  - Hay una lista de eliminados y se pueden **restaurar**.
+  - Su DNI, celular y correo siguen reservados: el error 409 dice que pertenecen a
+    un contacto eliminado que se puede restaurar.
 - Cada contacto guarda **qué usuario lo creó** y **quién lo modificó por última
   vez**, con sus fechas, y se muestra en su detalle. El servidor toma el usuario
   de la sesión, nunca de lo que envíe el navegador.
@@ -79,12 +86,12 @@ Cada paso termina con la revisión del autor y un commit.
 5. Validación con Zod (DNI, celular, fijo, correos) y pruebas unitarias.
 6. Módulo de fotos: recepción en memoria (máx. 5 MB), validación del contenido real,
    guardado y borrado en carpeta privada, y ruta protegida para verlas.
-7. API de contactos: listar y buscar, obtener, crear (con foto obligatoria, usando
-   el módulo del paso 6), editar (foto opcional) y eliminar (borra la foto).
-   Al crear y editar registra el usuario de la sesión.
+7. API de contactos: listar y buscar (sin distinguir tildes), obtener, crear (con
+   foto obligatoria, usando el módulo del paso 6), editar (foto opcional), eliminar
+   (borrado lógico), listar eliminados y restaurar. Registra el usuario de la sesión.
 8. Frontend: base, login y rutas protegidas.
-9. Frontend: lista, búsqueda, detalle (con autoría y fechas), formulario y
-   confirmación al eliminar.
+9. Frontend: lista, búsqueda, detalle (con autoría y fechas), formulario,
+   confirmación al eliminar, lista de eliminados y restaurar.
 10. Verificación: pruebas de integración y prueba manual guiada.
 11. README final.
 
@@ -98,6 +105,8 @@ Pendiente de incluir:
 
 - Requisito: **Node 24** (declarado en `engines` de `package.json` y en `.nvmrc`).
 - Resultado de la prueba sin Docker en Windows.
+- Por qué eliminar es un **borrado lógico** y no borra la foto, a diferencia del
+  enunciado: la empresa pierde datos.
 - Por qué la foto admite **5 MB** y no los 2 MB del enunciado: las fotos de celular
   suelen pasar de 2 MB.
 - La sesión **vence tras 30 días sin uso** (cada uso renueva el plazo). Por qué:
@@ -114,8 +123,8 @@ Pendiente de incluir:
   - Detrás de un proxy inverso habría que configurar `trust proxy` de Express; si
     no, todos los usuarios parecerían venir de la misma IP.
 - En mejoras (no se implementan ahora):
-  - Permisos para eliminar.
-  - Registro de quién eliminó.
+  - Roles, para que solo un administrador pueda eliminar definitivamente.
+  - Borrado definitivo de datos personales (cuando la persona lo pida).
   - Importación por bloques desde Excel.
   - Bloqueo progresivo del login (esperas cada vez mayores).
   - Recuperación de contraseña.
