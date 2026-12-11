@@ -6,10 +6,19 @@ export class ApiError extends Error {
   // Errores por campo, p. ej. { dni: "El DNI debe tener 8 dígitos" }
   fieldErrors: Record<string, string>;
 
-  constructor(status: number, message: string, fieldErrors: Record<string, string> = {}) {
+  // Contactos eliminados que ocupan esos datos y se pueden restaurar.
+  deletedContactIds: number[];
+
+  constructor(
+    status: number,
+    message: string,
+    fieldErrors: Record<string, string> = {},
+    deletedContactIds: number[] = [],
+  ) {
     super(message);
     this.status = status;
     this.fieldErrors = fieldErrors;
+    this.deletedContactIds = deletedContactIds;
   }
 }
 
@@ -31,7 +40,8 @@ export async function api<T>(path: string, options?: RequestInit): Promise<T> {
     const fallback = body?.errors
       ? "Revisa los datos marcados"
       : "Ocurrió un error. Inténtalo de nuevo";
-    throw new ApiError(response.status, body?.error ?? fallback, body?.errors);
+    const message = body?.error ?? fallback;
+    throw new ApiError(response.status, message, body?.errors, body?.deletedContactIds);
   }
   return body as T;
 }

@@ -2,6 +2,7 @@
 import { Navigate, Route, Routes } from "react-router";
 import { useAuth } from "./auth";
 import { Layout } from "./components/Layout";
+import { ContactDetailPage } from "./pages/ContactDetailPage";
 import { ContactFormPage } from "./pages/ContactFormPage";
 import { ContactsPage } from "./pages/ContactsPage";
 import { LoginPage } from "./pages/LoginPage";
@@ -21,6 +22,7 @@ export function App() {
       <Route element={user ? <Layout /> : <Navigate to="/login" replace />}>
         <Route path="/contactos" element={<ContactsPage />} />
         <Route path="/contactos/nuevo" element={<ContactFormPage />} />
+        <Route path="/contactos/:id" element={<ContactDetailPage />} />
         <Route path="/contactos/:id/editar" element={<ContactFormPage />} />
       </Route>
 

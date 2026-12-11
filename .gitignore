@@ -16,4 +16,5 @@ uploads/
 # Archivos locales
 *.log
 .DS_Store
-.claude/settings.local.json
+# Configuración local de Claude Code
+.claude/

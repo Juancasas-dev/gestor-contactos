@@ -37,6 +37,7 @@ export function ContactFormPage() {
   const [message, setMessage] = useState("");
   const [sessionEnded, setSessionEnded] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [restorableIds, setRestorableIds] = useState<number[]>([]);
 
   // Al editar: trae el contacto y llena el formulario.
   useEffect(() => {
@@ -86,6 +87,7 @@ export function ContactFormPage() {
     setErrors({});
     setMessage("");
     setSessionEnded(false);
+    setRestorableIds([]);
 
     const body = new FormData();
     body.append("data", JSON.stringify({ type, firstName, lastName, dni, phones, emails }));
@@ -93,7 +95,7 @@ export function ContactFormPage() {
 
     try {
       await api(id ? `/contacts/${id}` : "/contacts", { method: id ? "PUT" : "POST", body });
-      navigate("/contactos");
+      navigate(id ? `/contactos/${id}` : "/contactos");
       // El botón no se reactiva: se está cambiando de página.
     } catch (e) {
       // Solo se muestran los errores. Lo escrito en el formulario no se toca.
@@ -103,9 +105,20 @@ export function ContactFormPage() {
       } else {
         setErrors(error.fieldErrors);
         setMessage(error.message);
+        setRestorableIds(error.deletedContactIds);
       }
       locked.current = false; // se puede volver a intentar
       setSending(false);
+    }
+  }
+
+  // El DNI, celular o correo es de un contacto eliminado: recuperarlo.
+  async function restore(contactId: number) {
+    try {
+      await api(`/contacts/${contactId}/restore`, { method: "POST" });
+      navigate(`/contactos/${contactId}`);
+    } catch (e) {
+      setMessage((e as Error).message);
     }
   }
 
@@ -290,6 +303,19 @@ export function ContactFormPage() {
           {message}
         </p>
       )}
+      {restorableIds.map((contactId) => (
+        <div key={contactId} className="rounded-lg border border-line bg-white px-3 py-2 text-sm">
+          Hay un contacto eliminado con esos datos.{" "}
+          <button
+            type="button"
+            onClick={() => restore(contactId)}
+            className="cursor-pointer font-semibold text-primary-strong underline"
+          >
+            Restaurarlo
+          </button>{" "}
+          <span className="text-muted">(se descarta lo escrito en este formulario)</span>
+        </div>
+      ))}
       {sessionEnded && (
         <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
           Tu sesión terminó.{" "}
@@ -302,7 +328,7 @@ export function ContactFormPage() {
       )}
 
       <div className="flex justify-end gap-3">
-        <Link to="/contactos" className="rounded-lg border border-line bg-white px-4 py-2 font-semibold">
+        <Link to={id ? `/contactos/${id}` : "/contactos"} className="rounded-lg border border-line bg-white px-4 py-2 font-semibold">
           Cancelar
         </Link>
         <button
