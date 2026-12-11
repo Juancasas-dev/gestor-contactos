@@ -1,5 +1,5 @@
 // Rutas de autenticación: /api/auth/...
-import { Router } from "express";
+import { Router, type RequestHandler } from "express";
 import { rateLimit } from "express-rate-limit";
 import { prisma } from "./db.js";
 import { hashPassword, verifyPassword } from "./password.js";
@@ -26,14 +26,25 @@ const loginLimiter = rateLimit({
 // la respuesta tarde lo mismo y no revele qué correos están registrados.
 const dummyHash = await hashPassword("usuario-inexistente");
 
+// Avisa qué falta. Va ANTES del límite: dejar campos vacíos no es un intento.
+const requireCredentials: RequestHandler = (req, res, next) => {
+  const { email, password } = req.body ?? {};
+  const hasEmail = typeof email === "string" && email.trim() !== "";
+  const hasPassword = typeof password === "string" && password !== "";
+
+  if (hasEmail && hasPassword) return next();
+
+  let error = "Ingresa tu correo y contraseña";
+  if (hasEmail) error = "Ingresa tu contraseña";
+  if (hasPassword) error = "Ingresa tu correo";
+  res.status(400).json({ error });
+};
+
 export const authRouter = Router();
 
-authRouter.post("/login", loginLimiter, async (req, res) => {
-  const { email, password } = req.body ?? {};
-  if (typeof email !== "string" || typeof password !== "string" || !email || !password) {
-    res.status(400).json({ error: "Escribe tu correo y tu contraseña" });
-    return;
-  }
+authRouter.post("/login", requireCredentials, loginLimiter, async (req, res) => {
+  // requireCredentials ya comprobó que ambos son textos con contenido.
+  const { email, password }: { email: string; password: string } = req.body;
 
   const user = await prisma.user.findUnique({
     where: { email: email.trim().toLowerCase() },

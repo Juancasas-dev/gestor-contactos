@@ -19,7 +19,7 @@ export function LoginPage() {
       await login(email, password);
       // Al cambiar el usuario, App lleva a la lista de contactos.
     } catch (e) {
-      // Muestra el mensaje del servidor, p. ej. "Credenciales incorrectas".
+      // Muestra el mensaje del servidor, p. ej. "Ingresa tu correo".
       setError((e as Error).message);
       setSending(false);
     }
@@ -29,6 +29,7 @@ export function LoginPage() {
     <main className="grid min-h-screen place-items-center p-4">
       <form
         onSubmit={handleSubmit}
+        noValidate // sin los globos del navegador: los avisos vienen del servidor
         className="w-full max-w-sm space-y-4 rounded-xl border border-line bg-white p-8 shadow-sm"
       >
         <div className="mx-auto grid size-12 place-items-center rounded-xl bg-primary font-bold text-white">
@@ -40,7 +41,6 @@ export function LoginPage() {
           <span className="mb-1 block text-sm font-semibold">Correo</span>
           <input
             type="email"
-            required
             autoComplete="username"
             placeholder="tu@correo.com"
             value={email}
@@ -53,7 +53,6 @@ export function LoginPage() {
           <span className="mb-1 block text-sm font-semibold">Contraseña</span>
           <input
             type="password"
-            required
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}

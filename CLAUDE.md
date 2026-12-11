@@ -66,6 +66,10 @@ El frontend puede validar para dar una mejor experiencia, pero el servidor es la
   seed dos veces no duplica usuarios ni falla.
 - Contraseñas guardadas con hash **argon2id** (nunca en texto plano).
 - El login tiene **límite de intentos**: 5 fallidos cada 15 minutos por IP.
+- Si faltan campos, el servidor responde "Ingresa tu correo", "Ingresa tu
+  contraseña" o "Ingresa tu correo y contraseña", y **no cuenta** como intento.
+  "Credenciales incorrectas" solo si ambos están llenos. El formulario no usa la
+  validación nativa del navegador.
 - Sesión almacenada en la base de datos; el navegador solo guarda un identificador
   en una cookie `httpOnly`.
 - La sesión dura hasta cerrar sesión, con vencimiento de **30 días renovable** con el uso.

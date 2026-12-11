@@ -108,3 +108,11 @@ La IA propuso tres paletas (azul, verde y terracota) y recomendó la azul.
 instantáneos salían tres envíos (uno creaba el contacto y dos recibían 409), porque
 el botón tarda un instante en deshabilitarse. Se agregó un candado con `useRef`, que
 cambia en el acto; después, tres clics generan un solo envío.
+
+## 2026-12-10 — Avisos del login
+
+| # | Propuesta de la IA | Mi corrección |
+|---|--------------------|---------------|
+| 42 | El login usaba la validación nativa del navegador (globos junto a los campos). | Quitarla y mostrar todos los avisos en la alerta roja, con el mensaje del servidor. |
+| 43 | Un solo mensaje para cualquier campo vacío. | "Ingresa tu correo", "Ingresa tu contraseña" o "Ingresa tu correo y contraseña". "Credenciales incorrectas" solo si ambos están llenos. |
+| 44 | Un envío con campos vacíos contaba para el límite de intentos. | No debe contar. |
