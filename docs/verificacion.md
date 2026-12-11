@@ -24,7 +24,7 @@ vacía y aislada (macOS, Node 24, Docker):
 En la verificación se usaron otros puertos para no chocar con la instalación
 existente. La instalación **sin Docker en Windows** está pendiente.
 
-## 2. Requisitos del enunciado
+## 2. Requisitos
 
 "Automática" significa que la cubre `npm test`.
 
@@ -39,9 +39,9 @@ existente. La instalación **sin Docker en Windows** está pendiente.
 | Teléfono fijo opcional | Cumple | Automática |
 | Al menos un correo | Cumple | Automática |
 | Foto JPG, PNG o WEBP, validando el contenido | Cumple | Automática y archivo falso renombrado a `.jpg` (rechazado) |
-| Tamaño máximo de la foto | **Cambiado a 5 MB** (pedía 2 MB) | Automática; 6 MB rechazado |
+| Foto de hasta 5 MB | Cumple | Automática; 6 MB rechazado |
 | Eliminar con confirmación | Cumple | Navegador |
-| Eliminar borra el contacto y su foto | **Cambiado a borrado lógico** | Automática: se oculta, se conserva y se puede restaurar |
+| Borrado lógico, con restauración | Cumple | Automática: se oculta, se conserva y se puede restaurar |
 | Validaciones en el servidor | Cumple | Las pruebas llaman a la API sin pasar por el formulario |
 | Login sin registro público | Cumple | No existe ruta de registro (404) |
 | Usuario de prueba por seed | Cumple | Seed ejecutado dos veces sin duplicar |
@@ -50,9 +50,6 @@ existente. La instalación **sin Docker en Windows** está pendiente.
 | Rutas y fotos protegidas | Cumple | 9 rutas probadas sin sesión: todas 401 |
 | Claves en `.env` y un `.env.example` | Cumple | `.env` nunca estuvo en git |
 | Funciona con y sin Docker | Con Docker: cumple. Sin Docker: pendiente | Falta la prueba en Windows |
-
-Motivos de los dos cambios: las fotos de celular suelen pasar de 2 MB, y con un
-borrado real la empresa pierde datos.
 
 ## 3. Seguridad
 

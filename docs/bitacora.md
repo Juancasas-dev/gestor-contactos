@@ -2,6 +2,10 @@
 
 Registro de lo que corrijo o descarto de las propuestas de la IA.
 
+Varias de estas correcciones e ideas, incluidas las marcadas como mías, surgieron
+al revisar las propuestas de Claude Code con Claude en el chat. Las decisiones las
+tomé yo.
+
 ## 2026-12-09 — Revisión del plan inicial (paso 0)
 
 | # | Propuesta de la IA | Mi corrección |
@@ -70,7 +74,7 @@ No corrige una propuesta de la IA: son ideas que agrego yo.
 
 | # | Propuesta de la IA | Mi corrección |
 |---|--------------------|---------------|
-| 28 | Fotos de hasta 2 MB, como decía el enunciado. | Subir el límite a 5 MB, porque las fotos de celular suelen pasar de 2 MB. |
+| 28 | Fotos de hasta 2 MB. | Subir el límite a 5 MB, porque las fotos de celular suelen pasar de 2 MB. |
 | 29 | Guardar la foto tal como llega. | Anotar como mejora comprimirla y redimensionarla en el servidor. |
 
 ## 2026-12-10 — API de contactos (paso 7)
@@ -79,7 +83,7 @@ Motivo del cambio: con un borrado real **la empresa pierde datos**.
 
 | # | Propuesta de la IA | Mi corrección |
 |---|--------------------|---------------|
-| 30 | Eliminar borra el contacto y su foto (como decía el enunciado). | Borrado lógico: guardar `deletedAt` y `deletedById` y conservar la foto. |
+| 30 | Eliminar borra el contacto y su foto. | Borrado lógico: guardar `deletedAt` y `deletedById` y conservar la foto. |
 | 31 | Un contacto eliminado desaparece. | No sale en la lista, la búsqueda ni el detalle, y no se puede editar; pero hay una lista de eliminados y se puede restaurar. |
 | 32 | No había contactos eliminados que ocuparan datos. | Su DNI, celular y correo siguen reservados, y el error 409 debe decir que se puede restaurar. |
 | 33 | Mejoras anotadas: "permisos para eliminar" y "registro de quién eliminó". | El registro de quién eliminó ya se implementa. Quedan como mejoras: roles para que solo un administrador elimine definitivamente, y el borrado definitivo de datos personales. |
@@ -135,3 +139,11 @@ Se anotan para el README; no se implementan.
 | 47 | Verificar que el correo exista. | Comprobando el dominio o con un enlace de confirmación. |
 | 48 | Autocompletar nombres por DNI. | Solo con un servicio autorizado. |
 | 49 | RUC y razón social para proveedores. | La suposición actual es que el contacto es una persona con DNI. |
+
+## 2026-12-10 — Revisión del README (paso 11)
+
+| # | Propuesta de la IA | Mi corrección |
+|---|--------------------|---------------|
+| 50 | Una sección "Diferencias con el enunciado" sobre el tamaño de la foto y el borrado. | Eliminarla porque era incorrecta: ambos límites iniciales eran propuestas, no exigencias. El motivo de los 5 MB va en las reglas y el borrado lógico en las decisiones técnicas. |
+| 51 | "El contacto es una persona con DNI", presentado como suposición. | Explicarlo así: un proveedor se registra por su persona de contacto, identificada con DNI; por eso no se pide RUC. |
+| 52 | La columna de la tabla de correcciones decía "Propuesta de Claude Code". | Llamarla "Antes". |

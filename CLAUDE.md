@@ -115,41 +115,10 @@ Debe incluir: instalación (con y sin Docker), reglas de validación y su porqu�
 decisiones técnicas, cómo se usó la IA, qué se corrigió, cómo se verificó y
 mejoras posibles.
 
-Pendiente de incluir:
+Ya está escrito en `README.md`. Falta:
 
-- Requisito: **Node 24** (declarado en `engines` de `package.json` y en `.nvmrc`).
-- Resultado de la prueba sin Docker en Windows.
-- Suposición actual: **el contacto es una persona con DNI** (también cuando es
-  proveedor).
-- Por qué eliminar es un **borrado lógico** y no borra la foto, a diferencia del
-  enunciado: la empresa pierde datos.
-- Por qué la foto admite **5 MB** y no los 2 MB del enunciado: las fotos de celular
-  suelen pasar de 2 MB.
-- La sesión **vence tras 30 días sin uso** (cada uso renueva el plazo). Por qué:
-  quien usa la app no tiene que volver a entrar, pero una sesión abandonada (equipo
-  perdido o compartido) no queda válida para siempre.
-- Por qué el bloqueo dura **15 minutos**: el límite es por IP y una oficina entera
-  suele compartirla, así que un bloqueo largo dejaría fuera a los compañeros de
-  quien se equivocó. Aun así frena la fuerza bruta (máximo unos 480 intentos al día
-  por IP).
-- Limitaciones del contador de intentos:
-  - Vive en memoria: se reinicia al reiniciar el servidor.
-  - No se comparte entre varias instancias del servidor.
-  - Es por IP: quien use muchas IP distintas lo esquiva.
-  - Detrás de un proxy inverso habría que configurar `trust proxy` de Express; si
-    no, todos los usuarios parecerían venir de la misma IP.
-- En mejoras (no se implementan ahora):
-  - Roles, para que solo un administrador pueda eliminar definitivamente.
-  - Borrado definitivo de datos personales (cuando la persona lo pida).
-  - Importación por bloques desde Excel.
-  - Bloqueo progresivo del login (esperas cada vez mayores).
-  - Recuperación de contraseña.
-  - Comprimir y redimensionar la foto en el servidor.
-  - Modo oscuro.
-  - Verificar que el correo exista (comprobar el dominio o enviar un enlace de
-    confirmación).
-  - Autocompletar nombres y apellidos a partir del DNI con un servicio autorizado.
-  - RUC y razón social para proveedores que sean empresas.
+- La prueba manual del autor (pasos en `docs/verificacion.md`).
+- La prueba de instalación sin Docker en una computadora Windows.
 
 ## Forma de trabajo
 
