@@ -65,3 +65,10 @@ No corrige una propuesta de la IA: son ideas que agrego yo.
 | 25 | No tenía reglas para el apóstrofo. | Solo entre letras (`D'Angelo`), nunca al inicio, al final ni repetido. El tipográfico (`’`) se acepta y se guarda como `'`. |
 | 26 | Solo quitaba los espacios al inicio y al final. | Además, varios espacios seguidos se reducen a uno. |
 | 27 | No había pruebas para estos casos. | Agregar pruebas para cada uno. |
+
+## 2026-12-10 — Fotos (paso 6)
+
+| # | Propuesta de la IA | Mi corrección |
+|---|--------------------|---------------|
+| 28 | Fotos de hasta 2 MB, como decía el enunciado. | Subir el límite a 5 MB, porque las fotos de celular suelen pasar de 2 MB. |
+| 29 | Guardar la foto tal como llega. | Anotar como mejora comprimirla y redimensionarla en el servidor. |

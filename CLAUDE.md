@@ -38,7 +38,7 @@ sustentar todo el código**, así que la claridad prima sobre la astucia.
 | Teléfonos | Al menos un celular: 9 dígitos y empieza en 9. |
 | Fijo      | Opcional. Si se envía: 9 dígitos con código de ciudad, empieza en 0 (ej. `014567890`). |
 | Correos   | Al menos uno, con formato válido. Se guardan en minúsculas y sin espacios. |
-| Foto      | Obligatoria al crear. JPG, PNG o WEBP, máximo 2 MB, validando el **contenido real** (firma del archivo), no solo la extensión o el MIME declarado. |
+| Foto      | Obligatoria al crear. JPG, PNG o WEBP, máximo 5 MB, validando el **contenido real** (firma del archivo), no solo la extensión o el MIME declarado. |
 
 En teléfonos se quitan espacios y guiones antes de validar. Máximo 5 teléfonos y
 5 correos por contacto.
@@ -77,7 +77,7 @@ Cada paso termina con la revisión del autor y un commit.
 4. Autenticación: login con límite de intentos, logout, sesión en base de datos,
    cookie `httpOnly` y middleware `requireAuth`.
 5. Validación con Zod (DNI, celular, fijo, correos) y pruebas unitarias.
-6. Módulo de fotos: recepción en memoria (máx. 2 MB), validación del contenido real,
+6. Módulo de fotos: recepción en memoria (máx. 5 MB), validación del contenido real,
    guardado y borrado en carpeta privada, y ruta protegida para verlas.
 7. API de contactos: listar y buscar, obtener, crear (con foto obligatoria, usando
    el módulo del paso 6), editar (foto opcional) y eliminar (borra la foto).
@@ -98,6 +98,8 @@ Pendiente de incluir:
 
 - Requisito: **Node 24** (declarado en `engines` de `package.json` y en `.nvmrc`).
 - Resultado de la prueba sin Docker en Windows.
+- Por qué la foto admite **5 MB** y no los 2 MB del enunciado: las fotos de celular
+  suelen pasar de 2 MB.
 - La sesión **vence tras 30 días sin uso** (cada uso renueva el plazo). Por qué:
   quien usa la app no tiene que volver a entrar, pero una sesión abandonada (equipo
   perdido o compartido) no queda válida para siempre.
@@ -117,6 +119,7 @@ Pendiente de incluir:
   - Importación por bloques desde Excel.
   - Bloqueo progresivo del login (esperas cada vez mayores).
   - Recuperación de contraseña.
+  - Comprimir y redimensionar la foto en el servidor.
 
 ## Forma de trabajo
 
