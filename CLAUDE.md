@@ -119,6 +119,8 @@ Pendiente de incluir:
 
 - Requisito: **Node 24** (declarado en `engines` de `package.json` y en `.nvmrc`).
 - Resultado de la prueba sin Docker en Windows.
+- Suposición actual: **el contacto es una persona con DNI** (también cuando es
+  proveedor).
 - Por qué eliminar es un **borrado lógico** y no borra la foto, a diferencia del
   enunciado: la empresa pierde datos.
 - Por qué la foto admite **5 MB** y no los 2 MB del enunciado: las fotos de celular
@@ -144,6 +146,10 @@ Pendiente de incluir:
   - Recuperación de contraseña.
   - Comprimir y redimensionar la foto en el servidor.
   - Modo oscuro.
+  - Verificar que el correo exista (comprobar el dominio o enviar un enlace de
+    confirmación).
+  - Autocompletar nombres y apellidos a partir del DNI con un servicio autorizado.
+  - RUC y razón social para proveedores que sean empresas.
 
 ## Forma de trabajo
 

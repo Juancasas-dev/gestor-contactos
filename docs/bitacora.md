@@ -125,3 +125,13 @@ Fallos del código generado por la IA, encontrados al verificar.
 |---|----------|------------|
 | 45 | Buscar `%` o `_` devolvía todos los contactos: la base los tomaba como comodines. | Se tratan como texto (se les antepone `\`), con una prueba. |
 | 46 | Cada respuesta anunciaba que el servidor usa Express (cabecera `X-Powered-By`). | Cabecera desactivada, con una prueba. |
+
+## 2026-12-10 — Mejoras futuras (ideas mías)
+
+Se anotan para el README; no se implementan.
+
+| # | Decisión | Detalle |
+|---|----------|---------|
+| 47 | Verificar que el correo exista. | Comprobando el dominio o con un enlace de confirmación. |
+| 48 | Autocompletar nombres por DNI. | Solo con un servicio autorizado. |
+| 49 | RUC y razón social para proveedores. | La suposición actual es que el contacto es una persona con DNI. |
