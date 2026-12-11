@@ -72,6 +72,16 @@ El frontend puede validar para dar una mejor experiencia, pero el servidor es la
 - Todas las rutas de la API de contactos y las fotos están protegidas (requieren sesión).
 - Secretos y configuración en `.env` (nunca en git); se mantiene un `.env.example`.
 
+## Diseño de la interfaz
+
+- Sencillo y claro, con Tailwind. Paleta **verde** ("Tranquilo y fresco"):
+  principal `#047857`, fondo `#f7f8f6`. Vista previa de la
+  propuesta (anterior a los ajustes de abajo): `docs/diseno.html`.
+- Prioridad **escritorio**, con responsive básico para celular.
+- Lista: muestra la **foto** del contacto (iniciales solo si no carga); teléfono,
+  correo y tipo alineados en columnas; el correo se ve completo.
+- Login: el ejemplo del campo correo es `tu@correo.com`.
+
 ## Plan de pasos
 
 Cada paso termina con la revisión del autor y un commit.
@@ -129,6 +139,7 @@ Pendiente de incluir:
   - Bloqueo progresivo del login (esperas cada vez mayores).
   - Recuperación de contraseña.
   - Comprimir y redimensionar la foto en el servidor.
+  - Modo oscuro.
 
 ## Forma de trabajo
 

@@ -83,3 +83,16 @@ Motivo del cambio: con un borrado real **la empresa pierde datos**.
 | 31 | Un contacto eliminado desaparece. | No sale en la lista, la búsqueda ni el detalle, y no se puede editar; pero hay una lista de eliminados y se puede restaurar. |
 | 32 | No había contactos eliminados que ocuparan datos. | Su DNI, celular y correo siguen reservados, y el error 409 debe decir que se puede restaurar. |
 | 33 | Mejoras anotadas: "permisos para eliminar" y "registro de quién eliminó". | El registro de quién eliminó ya se implementa. Quedan como mejoras: roles para que solo un administrador elimine definitivamente, y el borrado definitivo de datos personales. |
+
+## 2026-12-10 — Diseño de la interfaz (paso 8)
+
+La IA propuso tres paletas (azul, verde y terracota) y recomendó la azul.
+
+| # | Propuesta de la IA | Mi decisión |
+|---|--------------------|-------------|
+| 34 | Usar la paleta azul. | Descartada: me quedo con la verde ("Tranquilo y fresco"). |
+| 35 | En la lista, círculos con las iniciales. | Mostrar la foto del contacto; las iniciales solo si no carga. |
+| 36 | Columnas desalineadas y correo cortado. | Alinear teléfono, correo y tipo en columnas, y mostrar el correo completo. |
+| 37 | El ejemplo del login era `ana@example.com`. | Usar `tu@correo.com`. |
+| 38 | Diseñar para computadora y celular por igual. | Prioridad escritorio, con responsive básico. |
+| 39 | Sin modo oscuro. | Anotarlo como mejora en el README. |

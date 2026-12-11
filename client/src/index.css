@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+/* Paleta verde. Cada color se usa como clase: bg-primary, text-muted, border-line… */
+@theme {
+  --color-primary: #047857;
+  --color-primary-strong: #065f46;
+  --color-primary-soft: #d1fae5;
+  --color-page: #f7f8f6;
+  --color-line: #e2e5de;
+  --color-ink: #1c2420;
+  --color-muted: #667068;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-ink);
+}

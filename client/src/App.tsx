@@ -1,24 +1,28 @@
-import { useEffect, useState } from "react";
+// Decide qué página mostrar según la dirección y si hay sesión.
+import { Navigate, Route, Routes } from "react-router";
+import { useAuth } from "./auth";
+import { Layout } from "./components/Layout";
+import { ContactsPage } from "./pages/ContactsPage";
+import { LoginPage } from "./pages/LoginPage";
 
 export function App() {
-  // Texto que se muestra en pantalla; cambia cuando responde la API.
-  const [estado, setEstado] = useState("Consultando…");
+  const { user, loading } = useAuth();
 
-  // Se ejecuta al mostrar el componente: pregunta a Express si está vivo.
-  useEffect(() => {
-    fetch("/api/health")
-      .then((res) => {
-        if (!res.ok) throw new Error();
-        return res.json();
-      })
-      .then((data: { status: string }) => setEstado(data.status))
-      .catch(() => setEstado("sin conexión"));
-  }, []);
+  // Sin esto, al recargar se vería el login un instante aunque haya sesión.
+  if (loading) return <p className="p-8 text-center text-muted">Cargando…</p>;
 
   return (
-    <main className="mx-auto max-w-xl p-8">
-      <h1 className="text-2xl font-bold">Gestor de contactos</h1>
-      <p className="mt-4 text-gray-600">Estado de la API: {estado}</p>
-    </main>
+    <Routes>
+      {/* Con sesión, el login lleva directo a los contactos. */}
+      <Route path="/login" element={user ? <Navigate to="/contactos" replace /> : <LoginPage />} />
+
+      {/* Páginas privadas: sin sesión, todas llevan al login. */}
+      <Route element={user ? <Layout /> : <Navigate to="/login" replace />}>
+        <Route path="/contactos" element={<ContactsPage />} />
+      </Route>
+
+      {/* Cualquier otra dirección */}
+      <Route path="*" element={<Navigate to="/contactos" replace />} />
+    </Routes>
   );
 }

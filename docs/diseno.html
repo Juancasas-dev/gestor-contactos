@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta de diseño — Gestor de contactos</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #e9eaee; color: #1f2328; padding: 24px 16px 48px; line-height: 1.4; }
+  .page { max-width: 1060px; margin: 0 auto; }
+  h1 { font-size: 22px; }
+  h2 { font-size: 15px; margin: 32px 0 12px; }
+  .intro { color: #555; margin-top: 4px; font-size: 14px; }
+
+  /* Selector de paletas */
+  .palettes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 20px; }
+  .palette { background: #fff; border: 2px solid transparent; border-radius: 12px; padding: 14px; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+  .palette[aria-pressed="true"] { border-color: #1f2328; }
+  .palette strong { display: block; font-size: 15px; }
+  .palette small { color: #666; }
+  .swatches { display: flex; gap: 6px; margin-top: 10px; }
+  .swatches i { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #0002; }
+
+  /* Marcos */
+  .views { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  .frame { border-radius: 12px; overflow: hidden; border: 1px solid #0002; box-shadow: 0 8px 24px #0001; background: var(--bg); color: var(--text); }
+  .computer { flex: 1 1 520px; min-width: 0; }
+  .phone { width: 300px; border: 8px solid #222; border-radius: 32px; }
+  .label { font-size: 12px; color: #666; margin-bottom: 6px; }
+  .col-computer { flex: 1 1 520px; min-width: 0; }
+
+  /* Piezas comunes de la app */
+  .btn { background: var(--primary); color: #fff; border: 0; border-radius: 8px; padding: 9px 14px; font-weight: 600; font-size: 13px; white-space: nowrap; text-align: center; }
+  .input { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 13px; color: var(--muted); }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+  .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .CLIENTE { background: var(--soft); color: var(--strong); }
+  .PROVEEDOR { background: #eceef1; color: #3f4650; }
+  .avatar { width: 40px; height: 40px; border-radius: 99px; background: var(--soft); color: var(--strong); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+  .muted { color: var(--muted); font-size: 12px; }
+
+  /* Login */
+  .login { display: grid; place-items: center; padding: 40px 20px; min-height: 380px; }
+  .login .card { width: 100%; max-width: 320px; padding: 24px; display: grid; gap: 12px; }
+  .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 700; margin: 0 auto; }
+  .login h3 { text-align: center; font-size: 17px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+  .error { background: #fdecec; color: #a51d1d; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+
+  /* Lista */
+  .bar { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .bar b { color: var(--strong); font-size: 14px; }
+  .bar a { color: var(--strong); font-size: 12px; font-weight: 600; }
+  .body { padding: 16px; display: grid; gap: 12px; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .head h3 { font-size: 18px; }
+  .tabs { display: flex; gap: 6px; font-size: 12px; flex-wrap: wrap; }
+  .tabs span { padding: 5px 11px; border-radius: 99px; border: 1px solid var(--border); background: #fff; }
+  .tabs span.on { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+  .row { display: grid; grid-template-columns: 40px 1.6fr 1fr 1.4fr auto; gap: 12px; align-items: center; padding: 11px 14px; border-top: 1px solid var(--border); font-size: 13px; }
+  .row:first-child { border-top: 0; }
+  .row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .name { font-weight: 600; }
+  .mcard { padding: 12px; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Propuesta de diseño</h1>
+  <p class="intro">Toca una paleta para ver cómo quedan las pantallas. Los datos son inventados y los botones no hacen nada.</p>
+  <div class="palettes" id="palettes"></div>
+
+  <h2>Login</h2>
+  <div class="views">
+    <div class="col-computer"><p class="label">Computadora</p><div class="frame" data-view="login"></div></div>
+    <div><p class="label">Celular</p><div class="frame phone" data-view="login"></div></div>
+  </div>
+
+  <h2>Lista de contactos</h2>
+  <div class="views">
+    <div class="col-computer"><p class="label">Computadora: una fila por contacto</p><div class="frame" data-view="list"></div></div>
+    <div><p class="label">Celular: una tarjeta por contacto</p><div class="frame phone" data-view="listPhone"></div></div>
+  </div>
+</div>
+
+<script>
+  const palettes = [
+    { name: "A · Azul", note: "Clásico y serio",
+      colors: { primary: "#2563eb", strong: "#1e40af", soft: "#dbeafe", bg: "#f8fafc", border: "#e2e8f0", text: "#0f172a", muted: "#64748b" } },
+    { name: "B · Verde", note: "Tranquilo y fresco",
+      colors: { primary: "#047857", strong: "#065f46", soft: "#d1fae5", bg: "#f7f8f6", border: "#e2e5de", text: "#1c2420", muted: "#667068" } },
+    { name: "C · Terracota", note: "Cálido y distinto",
+      colors: { primary: "#c2410c", strong: "#9a3412", soft: "#ffedd5", bg: "#fdfaf7", border: "#ece3da", text: "#2a1f18", muted: "#7a6c61" } },
+  ];
+
+  const contacts = [
+    { n: "María José Muñoz", t: "CLIENTE", dni: "45871236", tel: "987 654 321", mail: "maria.munoz@example.com" },
+    { n: "Carlos D'Angelo", t: "PROVEEDOR", dni: "09654123", tel: "912 345 678", mail: "carlos@example.com" },
+    { n: "Lucía Pérez Rojas", t: "CLIENTE", dni: "71203948", tel: "956 112 233", mail: "lucia.perez@example.com" },
+  ];
+
+  const initials = (name) => name.split(" ").slice(0, 2).map((w) => w[0]).join("");
+  const badge = (t) => `<span class="badge ${t}">${t === "CLIENTE" ? "Cliente" : "Proveedor"}</span>`;
+  const tabs = `<div class="tabs"><span class="on">Todos</span><span>Clientes</span><span>Proveedores</span><span>Eliminados</span></div>`;
+
+  const views = {
+    login: `
+      <div class="login"><div class="card">
+        <div class="logo">GC</div>
+        <h3>Gestor de contactos</h3>
+        <div class="field"><label>Correo</label><div class="input">ana@example.com</div></div>
+        <div class="field"><label>Contraseña</label><div class="input">••••••••••</div></div>
+        <div class="error">Credenciales incorrectas</div>
+        <div class="btn">Ingresar</div>
+      </div></div>`,
+    list: `
+      <div class="bar"><b>Gestor de contactos</b><span class="muted">ana@example.com &nbsp; <a>Salir</a></span></div>
+      <div class="body">
+        <div class="head"><h3>Contactos</h3><div class="btn">+ Nuevo contacto</div></div>
+        <div class="input">Buscar por nombre, DNI, teléfono o correo…</div>
+        ${tabs}
+        <div class="card">
+          ${contacts.map((c) => `<div class="row">
+            <div class="avatar">${initials(c.n)}</div>
+            <span><span class="name">${c.n}</span><br><span class="muted">DNI ${c.dni}</span></span>
+            <span>${c.tel}</span><span class="muted">${c.mail}</span>${badge(c.t)}
+          </div>`).join("")}
+        </div>
+      </div>`,
+    listPhone: `
+      <div class="bar"><b>Gestor de contactos</b><a>Salir</a></div>
+      <div class="body">
+        <div class="head"><h3>Contactos</h3><div class="btn">+ Nuevo</div></div>
+        <div class="input">Buscar…</div>
+        ${tabs}
+        ${contacts.map((c) => `<div class="card mcard">
+          <div class="avatar">${initials(c.n)}</div>
+          <div><div class="name">${c.n}</div><div class="muted">DNI ${c.dni}</div><div>${c.tel}</div><div style="margin-top:6px">${badge(c.t)}</div></div>
+        </div>`).join("")}
+      </div>`,
+  };
+
+  document.querySelectorAll("[data-view]").forEach((el) => (el.innerHTML = views[el.dataset.view]));
+
+  const picker = document.getElementById("palettes");
+  function choose(index) {
+    for (const [key, value] of Object.entries(palettes[index].colors)) {
+      document.documentElement.style.setProperty(`--${key}`, value);
+    }
+    [...picker.children].forEach((b, i) => b.setAttribute("aria-pressed", i === index));
+  }
+  palettes.forEach((p, i) => {
+    const button = document.createElement("button");
+    button.className = "palette";
+    const c = p.colors;
+    button.innerHTML = `<strong>${p.name}</strong><small>${p.note}</small>
+      <div class="swatches">${[c.primary, c.strong, c.soft, c.bg, c.text].map((x) => `<i style="background:${x}"></i>`).join("")}</div>`;
+    button.onclick = () => choose(i);
+    picker.append(button);
+  });
+  choose(0);
+</script>
+</body>
+</html>
