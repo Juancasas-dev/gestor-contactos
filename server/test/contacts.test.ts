@@ -34,7 +34,7 @@ const luis = {
   lastName: "Pérez",
   dni: "99000002",
   phones: [{ type: "CELULAR", number: "999000002" }],
-  emails: ["zz.dos@prueba.test"],
+  emails: ["zz_dos@prueba.test"],
 };
 
 const EMAIL_A = "zz.usuario.a@prueba.test";
@@ -171,6 +171,15 @@ describe("API de contactos", () => {
     assert.equal((await idsFor("search=zzprueba")).length, 2);
     assert.deepEqual(await idsFor("search=zzprueba&type=CLIENTE"), [first.id]);
     assert.deepEqual(await idsFor("search=zzprueba+noexiste"), []);
+  });
+
+  test("trata %, _ y \\ como texto, no como comodines", async () => {
+    // Con comodines, estas búsquedas encontrarían contactos; como texto, ninguno.
+    for (const search of ["zz%uno", "zz_uno", "zz.uno\\"]) {
+      assert.deepEqual(await idsFor(`search=${encodeURIComponent(search)}`), [], search);
+    }
+    // Un correo que sí tiene "_" se encuentra.
+    assert.equal((await idsFor("search=zz_dos")).length, 1);
   });
 
   test("muestra el detalle, y 404 si no existe", async () => {

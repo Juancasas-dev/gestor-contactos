@@ -7,10 +7,19 @@ export function normalizeText(text: string): string {
   return text.normalize("NFD").replace(/\p{M}/gu, "").replaceAll("’", "'").toLowerCase();
 }
 
+// Para la base, % significa "cualquier texto" y _ "cualquier letra". Con una
+// barra \ delante los busca como símbolos normales.
+function escapeWildcards(word: string): string {
+  return word.replace(/[\\%_]/g, "\\$&");
+}
+
 // Arma el filtro de Prisma. Cada palabra debe aparecer en algún campo:
 // "maria 9876" encuentra a María cuyo teléfono contiene 9876.
 export function searchFilter(search: string): Prisma.ContactWhereInput {
-  const words = normalizeText(search.slice(0, 100)).split(/\s+/).filter(Boolean);
+  const words = normalizeText(search.slice(0, 100))
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(escapeWildcards);
 
   return {
     AND: words.map((word) => ({
