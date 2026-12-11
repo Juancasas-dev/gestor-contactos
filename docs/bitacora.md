@@ -124,3 +124,4 @@ Fallos del código generado por la IA, encontrados al verificar.
 | # | Hallazgo | Corrección |
 |---|----------|------------|
 | 45 | Buscar `%` o `_` devolvía todos los contactos: la base los tomaba como comodines. | Se tratan como texto (se les antepone `\`), con una prueba. |
+| 46 | Cada respuesta anunciaba que el servidor usa Express (cabecera `X-Powered-By`). | Cabecera desactivada, con una prueba. |

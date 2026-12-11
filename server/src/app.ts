@@ -12,6 +12,9 @@ const clientDist = path.resolve(import.meta.dirname, "../../client/dist");
 
 export const app = express();
 
+// No anunciar en cada respuesta qué tecnología usa el servidor.
+app.disable("x-powered-by");
+
 // Convierte el cuerpo JSON de las peticiones en req.body.
 app.use(express.json());
 // Convierte la cabecera Cookie en req.cookies.
